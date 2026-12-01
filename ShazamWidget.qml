@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -285,7 +286,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 id: hIcon
 
                 property real pulse: 1
@@ -344,7 +345,7 @@ PluginComponent {
     }
 
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             id: vIcon
 
             property real pulse: 1
@@ -420,7 +421,7 @@ PluginComponent {
                             spacing: Theme.spacingM
                             visible: root.listening
 
-                            DankSpinner {
+                            DSpinner {
                                 anchors.verticalCenter: parent.verticalCenter
                                 size: 28
                             }
@@ -465,7 +466,7 @@ PluginComponent {
                                     visible: status === Image.Ready
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: "album"
                                     size: Theme.iconSizeLarge
@@ -512,7 +513,7 @@ PluginComponent {
                             spacing: Theme.spacingM
                             visible: !root.listening && root.track === null
 
-                            DankIcon {
+                            DIcon {
                                 anchors.verticalCenter: parent.verticalCenter
                                 name: root.shazamStatus === "error" ? "error" : (root.shazamStatus === "notfound" ? "music_off" : "graphic_eq")
                                 size: Theme.iconSizeLarge
@@ -587,7 +588,7 @@ PluginComponent {
                     width: parent.width
                     height: 40
 
-                    DankButton {
+                    DButton {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.listening ? "Stop" : "Identify"
@@ -602,21 +603,21 @@ PluginComponent {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingXS
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "content_copy"
                             tooltipText: "Copy artist and title"
                             visible: root.track !== null
                             onClicked: root.copyTrack(root.track)
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "receipt_long"
                             tooltipText: "Copy title, album, year and ISRC"
                             visible: root.track !== null
                             onClicked: root.copyDetails(root.track)
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "bolt"
                             tooltipText: root.customActionLabel || "Custom action"
                             visible: root.track !== null && root.customActionCommand.length > 0
@@ -637,7 +638,7 @@ PluginComponent {
                         color: Theme.surfaceVariantText
                     }
 
-                    DankButtonGroup {
+                    DButtonGroup {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         model: root.sourceLabels
@@ -665,7 +666,7 @@ PluginComponent {
                             color: Theme.surfaceVariantText
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             iconName: "delete_sweep"
@@ -714,7 +715,7 @@ PluginComponent {
                                         visible: status === Image.Ready
                                     }
 
-                                    DankIcon {
+                                    DIcon {
                                         anchors.centerIn: parent
                                         name: "music_note"
                                         size: Theme.iconSizeSmall
